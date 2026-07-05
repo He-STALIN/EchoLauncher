@@ -1,0 +1,13 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Фон -->
+    <circle cx="128" cy="128" r="120" stroke="#4b93ff" stroke-width="4"/>
+    
+    <!-- Буква E -->
+    <path d="M80 60 L80 196 L176 196" stroke="#4b93ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 128 L150 128" stroke="#4b93ff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M80 60 L176 60" stroke="#4b93ff" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Стрелка вверх (лаунчер) -->
+    <path d="M214 130 L200 120 L186 130" stroke="#4b93ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="200" y1="120" x2="200" y2="200" stroke="#4b93ff" stroke-width="12" stroke-linecap="round"/>
+</svg>
