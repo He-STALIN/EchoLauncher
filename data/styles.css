@@ -1,0 +1,441 @@
+:root {
+    font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+
+    color: #0f0f0f;
+    background-color: #f6f6f6;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+
+    --background: rgba(20, 20, 25, 0.6);
+    --hover: rgba(255, 255, 255, 0.1);
+    --main: #d4d7da;
+    --accent: purple;
+}
+
+@font-face {
+    font-family: "Press Start 2P";
+    src: url("/fonts/PressStart2P-Regular.ttf");
+}
+
+html {
+    background-image: url("D:\\.minecraftx\\instances\\Vanilla 2\\screenshots\\2026-11-08_13.36.06.png");
+    background-size: cover;
+    background-position: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+
+    &.light {
+        * {
+            --background: rgba(122, 122, 133, 0.6);
+            --hover: rgba(49, 49, 49, 0.233);
+        }
+    }
+}
+
+.titlebar {
+    height: 32px;
+    background: var(--background); /* Полупрозрачный темный фон */
+    backdrop-filter: blur(20px) saturate(1.1);       /* Эффект стекла */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    
+    cursor: default;
+    font-family: sans-serif;
+
+    .titlebar-left {
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 12px;
+        color: var(--main);
+        font-size: 10px;
+        font-family: "Press Start 2P";
+        font-weight: 500;
+
+        .titlebar-logo {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+        }
+    }
+
+    .titlebar-controls {
+        display: flex;
+        height: 100%;
+
+        .titlebar-btn {
+            width: 46px;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #ccc;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+
+            &:hover {
+                background: var(--hover);
+                color: white;
+            }
+
+            &.close-btn:hover {
+                background: #e81123; /* Красный цвет при наведении на крестик */
+                color: white;
+            }
+        }
+    }
+}
+
+.container {
+    margin: 0;
+    gap: 12px;
+    display: flex;
+    position: relative;
+    flex: 1;
+    flex-direction: row;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 0;
+
+    .sidebar {
+        left: 0;
+        border-radius: 8px;
+        background: var(--background);
+        backdrop-filter: blur(20px) saturate(1.1);
+        top: 0;
+        bottom: 0;
+        width: 240px;
+        transition: width .2s ease;
+        gap: 6px;
+        box-sizing: border-box;
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        &.min {
+            width: 60px;
+
+            .nav-item {
+                span.text {
+                    display: none;
+                }
+
+                .assem-info {
+                    display: none;
+                }
+            }
+
+            .collapse-btn span.text {
+                display: none;
+            }
+
+            .collapse-btn {
+                justify-content: center;
+                img { transform: rotateY(180deg) translateX(4px); }
+            }
+            .nav-item { justify-content: center; padding: 10px; }
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            overflow: hidden;
+
+            .collapse-btn {
+                background: transparent;
+                border: none;
+                color: #aaa;
+                cursor: pointer;
+                padding: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                transition: color .2s ease;
+                border-radius: 8px;
+                align-items: center;
+                justify-content: right;
+
+                &:hover { color: #fff; background: var(--hover); }
+            }
+
+            .assem-list {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                gap: 4px;
+                width: 100%;
+                min-height: 0;
+                overflow-y: auto; 
+                padding-right: 2px;
+
+                &::-webkit-scrollbar { width: 0; }
+            }
+
+            .nav-menu {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                flex: 1;
+                min-height: 0;
+                overflow: hidden;
+            }
+        }
+
+        .sidebar-bottom {
+            padding-top: 8px;
+            bottom: 0px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+        }
+    }
+
+    .index {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        border-radius: 8px;
+        background: var(--background);
+        backdrop-filter: blur(20px) saturate(1.1);
+        justify-content: space-between;
+        min-width: 0; 
+        width: 0; /* Жестко заставляет flex-элемент сжиматься */
+        overflow: hidden;
+
+        span.welcome {
+            margin-left: 12px;
+            position: relative;
+            font-family: "Press Start 2P";
+            font-size: 26px;
+            color: white;
+            top: 12px;
+        }
+
+        /* --- Карусель внизу --- */
+        .bottom-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            min-width: 0;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Контейнер с перспективой (создает 3D глубину) */
+        .carousel-container {
+            width: 100%;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        /* Сама лента карточек */
+        .carousel-3d {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            transform-style: preserve-3d;
+            max-width: 100%;
+            box-sizing: border-box;
+            
+            /* Скрываем скроллбар */
+            &::-webkit-scrollbar { display: none; }
+        }
+
+        /* Карточки сборок */
+        .assembly-card {
+            flex: 0 0 220px;
+            height: 280px;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            scroll-snap-align: center;
+            
+            /* 3D эффект: карточки повернуты и уменьшены */
+            transform: rotateY(25deg) scale(0.85);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        /* Эффект при наведении или для активной карточки */
+        .assembly-card:hover, .assembly-card.active {
+            transform: rotateY(0deg) scale(1); /* Выравниваем карточку */
+            box-shadow: 0 0 25px rgba(255, 107, 0, 0.3); /* Свечение */
+            border-color: #ff6b00;
+            z-index: 10;
+        }
+
+        .card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .assembly-card:hover .card-bg, .assembly-card.active .card-bg {
+            opacity: 1;
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .card-name {
+            font-size: 18px;
+            color: #fff;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-meta {
+            font-size: 13px;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        /* --- Статистика внизу --- */
+        .main-footer {
+            width: 100%;
+            display: flex;
+            justify-content: center; /* Центрируем статистику */
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .playtime-info {
+            color: #aaa;
+            font-size: 14px;
+        }
+        .playtime-info strong {
+            color: var(--main);
+            margin-left: 4px;
+        }
+    }
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s;
+    overflow-x: hidden;
+    flex-shrink: 0;
+
+    &:hover {
+        background: var(--hover);
+        color: #fff;
+    }
+
+    &.active {
+        background: var(--hover);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .icon {
+        flex-shrink: 0;
+        color: #fff;
+    }
+    .text {
+        font-size: 14px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+.assem-logo {
+    border-radius: 30px;
+    width: 44px;
+    height: 44px;
+}
+
+.assem-info {
+    display: flex;
+    flex-direction: column;
+    text-justify: left;
+    justify-content: left;
+    text-align: left;
+
+    .assem-name {
+        font-size: 16px;
+        overflow: hidden;
+        flex: 1;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: var(--main);
+    }
+
+    .assem-meta {
+        font-size: 12px;
+        white-space: nowrap;
+        color: grey;
+    }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="/styles.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EchoLauncher</title>
+        <script type="module" src="/main.ts" defer></script>
+    </head>
+
+    <body>
+        <div data-tauri-drag-region class="titlebar">
+            <div class="titlebar-left">
+                <div class="titlebar-logo">
+                    <img src="/icons/icon_wo_bg.svg" alt="" width="34" height="34">
+                </div>
+                <span class="titlebar-title">EchoLauncher</span>
+            </div>
+            <div class="titlebar-controls">
+                <button class="titlebar-btn" id="Rollup-btn" title="Свернуть окно">—</button>
+                <button class="titlebar-btn" id="Fullscreen-btn" title="Развернуть">□</button>
+                <button class="titlebar-btn close-btn" id="Close-btn" title="Закрыть окно">✕</button>
+            </div>
+        </div>
+        <div class="container">
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-top">
+                    <button id="collapse-sidebar" class="collapse-btn" title="Свернуть панель">
+                        <span class="text" data-i18n="sidebar.collapse"></span>
+                        <img src="/assets/larrow.svg" alt="">
+                    </button>
+
+                    <nav class="nav-menu">
+                        <a href="#" class="nav-item active">
+                            <img src="/assets/home.svg" alt="" class="icon">
+                            <span class="text" data-i18n="sidebar.home"></span>
+                        </a>
+                        
+                        <a href="#" class="nav-item">
+                            <img src="/assets/search.svg" alt="" class="icon">
+                            <span class="text" data-i18n="sidebar.search-modpack"></span>
+                        </a>
+
+                        <div class="sep" style="width: 100%; height: 0px; border: 1px solid rgba(255, 255, 255, 0.05); justify-self: center;"></div>
+                        <a href="#" class="nav-item">
+                            <img src="/assets/create-new.svg" alt="" class="icon" width="20" height="20">
+                            <span class="text" data-i18n="sidebar.create-new"></span>
+                        </a>
+                        <div class="assem-list">
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/Fabric.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Test Assembly</div>
+                                    <div class="assem-meta">Fabric | 1.21.1</div>
+                                </div>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/NeoForge.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Test Assembly 2</div>
+                                    <div class="assem-meta">NeoForge | 26.2</div>
+                                </div>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/Forge.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Create: Astral</div>
+                                    <div class="assem-meta">Forge | 1.18.2</div>
+                                </div>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/Fabric.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Test Assembly</div>
+                                    <div class="assem-meta">Fabric | 1.21.1</div>
+                                </div>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/NeoForge.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Test Assembly 2</div>
+                                    <div class="assem-meta">NeoForge | 26.2</div>
+                                </div>
+                            </a>
+                            <a href="#" class="nav-item">
+                                <img src="/assets/loaders/Forge.png" alt="" class="assem-logo">
+                                <div class="assem-info">
+                                    <div class="assem-name">Create: Astral</div>
+                                    <div class="assem-meta">Forge | 1.18.2</div>
+                                </div>
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <a href="#" class="nav-item">
+                        <img class="icon" src="/assets/user.svg" alt="" width="24" height="24">
+                        <span class="text" data-i18n="sidebar.profile"></span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <img class="icon" src="/assets/settings.svg" alt="" width="20" height="20">
+                        <span class="text" data-i18n="sidebar.settings"></span>
+                    </a>
+                </div>
+            </aside>
+            <main class="index" id="main">
+                <!-- Верхняя часть -->
+                <div class="main-message">
+                    <span class="welcome" data-i18n="home.welcome"></span>
+                    <span class="welcome" id="weluser">He-STALIN</span>
+                </div>
+
+                <!-- Нижняя часть: Карусель и статистика -->
+                <div class="bottom-section">
+                    <h2 class="section-title" data-i18n="home.my_assemblies">Мои сборки</h2>
+                    
+                    <div class="carousel-container">
+                        <div class="carousel-3d" id="assembly-list">
+                            <!-- Карточки сборок (JS будет их генерировать) -->
+                            <div class="assembly-card">
+                                <div class="card-bg"></div>
+                                <div class="card-info">
+                                    <span class="card-name">Test Assembly</span>
+                                    <span class="card-meta">Fabric | 1.21.1</span>
+                                </div>
+                            </div>
+                            
+                            <div class="assembly-card">
+                                <div class="card-bg"></div>
+                                <div class="card-info">
+                                    <span class="card-name">Test Assembly 2</span>
+                                    <span class="card-meta">NeoForge | 26.2</span>
+                                </div>
+                            </div>
+                            
+                            <div class="assembly-card">
+                                <div class="card-bg"></div>
+                                <div class="card-info">
+                                    <span class="card-name">Create: Astral</span>
+                                    <span class="card-meta">Forge | 1.18.2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="main-footer">
+                        <div class="playtime-info">
+                            <span data-i18n="home.total_time">Общее время:</span>
+                            <strong id="total-playtime">1д 12ч</strong>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>

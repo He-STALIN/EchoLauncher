@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <!-- <rect width="512" height="512" rx="100" fill="#1a1025"/> -->
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="cubeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A2BE2"/>
+      <stop offset="100%" stop-color="#4B0082"/>
+    </linearGradient>
+    <linearGradient id="echoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFFF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8A2BE2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- circles (Echo) -->
+  <circle cx="256" cy="256" r="180" stroke="url(#echoGrad)" stroke-width="4" fill="none" opacity="0.3"/>
+  <circle cx="256" cy="256" r="140" stroke="url(#echoGrad)" stroke-width="6" fill="none" opacity="0.6"/>
+  
+  <!-- cube (Minecraft) -->
+  <g transform="translate(256, 256)">
+    <!-- top -->
+    <polygon points="0,-80 69,-40 0,0 -69,-40" fill="#55a1f7" stroke="#b4d4fe" stroke-width="3"/>
+    <!-- left -->
+    <polygon points="-69,-40 0,0 0,80 -69,40" fill="#226dce" stroke="#b4d4fe" stroke-width="3"/>
+    <!-- right -->
+    <polygon points="69,-40 0,0 0,80 69,40" fill="#1c3887" stroke="#b4d4fe" stroke-width="3"/>
+  </g>
+</svg>
