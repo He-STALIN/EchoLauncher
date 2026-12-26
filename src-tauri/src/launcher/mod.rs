@@ -70,7 +70,7 @@ pub fn should_update_manifest(time: u64) -> bool {
 }
 
 /// load manifest from servers and save to disk
-pub async fn update_manifest() {
+pub async fn update_manifest() -> Result<(), ()> {
     let urls = [
         "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
         "https://bmclapi2.bangbang93.com/mc/game/version_manifest_v2.json",
@@ -82,7 +82,8 @@ pub async fn update_manifest() {
         match fetch_manifest(url).await {
             Ok(data) => {
                 save_manifest(&data);
-                break;
+                // break; 
+                return Ok(())
             }
             Err(err) => {
                 error!("Error fetch from {}: {}", url, err);
@@ -90,6 +91,7 @@ pub async fn update_manifest() {
             }
         }
     };
+    Err(())
 }
 
 /// save manifest to disk

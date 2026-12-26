@@ -41,6 +41,7 @@ pub fn ensure_default_file() -> Result<Config, String> {
             ui: UI_Style {
                 theme: detect_colorsystem(),
                 lang: "en".to_string(),
+                accent: "purple".to_string(),
                 sidebar_min: false,
                 background: HashMap::from([
                     ("type".to_string(), "panorama".to_string()),
@@ -52,6 +53,7 @@ pub fn ensure_default_file() -> Result<Config, String> {
             gvm_settings: GVM_Settings {
                     MaxRAM: 4096, // 4GB
                     MinRAM: 256, // 256MB
+                    dev_mode: false,
                     JVMArgs: "".to_string(),
                     Resolution: (-1, -1),
                     Fullscreen: false

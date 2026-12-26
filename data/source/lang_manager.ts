@@ -1,7 +1,7 @@
 /**! 
  * @module LanguageManager
  * @author He-STALIN
- * @version 1.2.0
+ * @version 1.3.0
  */
 
 export type LocaleData = Record<string, string>;
@@ -88,7 +88,11 @@ class LocaleManager {
     translate(key: string): string {
         const data = this.translations.get(this.currentLocale);
 
-        if (data && (key in data)) return data[key];
+        if (data && (key in data)) {
+            let t = data[key];
+
+            return t;
+        }
 
         const fallback = this.translations.get(this.fallbackLocale);
         if(fallback && (key in fallback)) return fallback[key];

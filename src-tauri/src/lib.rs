@@ -12,10 +12,12 @@ use std::{
     }
 };
 use tauri::{
-    Manager,
-    command
+    Manager, command, utils::config::Position
 };
-use tracing::{info};
+use tracing::{
+    info,
+    error
+};
 use tracing_subscriber::{
     util::SubscriberInitExt,
     layer::SubscriberExt,
@@ -47,11 +49,11 @@ use settings::{
     init_config,
     save_config
 };
-use crate::launcher::{
+use crate::{account_manager::create_offline_account, launcher::{
     load_manifest,
     should_update_manifest,
     update_manifest
-};
+}, structs::{Account, AccountData}};
 
 pub static AppData: OnceLock<Mutex<AppDataType>> = OnceLock::new();
 
@@ -85,9 +87,15 @@ pub async fn run() {
     };
 
     if should_update_manifest(config.version_check) {
-        update_manifest().await;
-        config.version_check = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
-        save_config(&config);
+        match update_manifest().await {
+            Ok(_) => {
+                config.version_check = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+                save_config(&config);
+            },
+            Err(_) => {
+                error!("Failed update version manifest");
+            }
+        };
     }
 
     AppData.set(Mutex::new(AppDataType {
@@ -104,7 +112,7 @@ pub async fn run() {
 
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_config, sync_config, get_versions])
+        .invoke_handler(tauri::generate_handler![get_config, sync_config, get_versions, dirty_conf, create_account])
         .build(tauri::generate_context!())
         .expect("Error while build tauri application")
         .run(|app_handle, event| {
@@ -135,4 +143,27 @@ fn sync_config(n_conf: Config) {
 #[command]
 fn get_versions() -> VersionManifest {
     load_manifest().unwrap()
+}
+
+#[command]
+fn dirty_conf(conf: Config) {
+    AppData.get().unwrap().lock().unwrap().Config = conf;
+    save_config(&AppData.get().unwrap().lock().unwrap().Config);
+}
+
+#[command]
+fn create_account(role: String, username: String) -> Account {
+    create_offline_account(&username)
+}
+
+fn remove_account(uuid: String) {
+    if let Some(pos) = AppData.get().unwrap().lock().unwrap().Config.accounts.iter().position(|user| user.uuid() == uuid) {
+        AppData.get().unwrap().lock().unwrap().Config.accounts.remove(pos);
+
+        if AppData.get().unwrap().lock().unwrap().Config.last_account == uuid {
+            AppData.get().unwrap().lock().unwrap().Config.last_account = "".to_string();
+        }
+
+        save_config(&AppData.get().unwrap().lock().unwrap().Config.clone());
+    }
 }

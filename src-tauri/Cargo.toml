@@ -1,6 +1,6 @@
 [package]
 name = "EchoLauncher"
-version = "0.1.0"
+version = "0.7.0"
 description = "Minecraft launcher with our features"
 authors = ["He-STALIN <\x1b]8;;https://github.com/He-STALIN\x1B\\GitHub\x1B]8;;\x1b\\>"]
 edition = "2024"
@@ -29,7 +29,7 @@ dark-light = "3"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tracing-appender = "0.2"
-uuid = { version = "1", features=["v3"] }
+uuid = { version = "1", features= ["v3"] }
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]

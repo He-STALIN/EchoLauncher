@@ -1,0 +1,24 @@
+[
+    {
+        "id": "welcome",
+        "date": "2026-12-14",
+        "image": "/icons/icon.png",
+        "title": "Тестовая новость",
+        "text": "Тест системы новостей и отображения во вкладке \"Аккаунт\"",
+        "link": "https://github.com/He-STALIN/EchoLauncher"
+    },
+    {
+        "id": "next",
+        "date": "2026-12-20",
+        "title": "Что дальше",
+        "text": "В планах — вход через Microsoft и ely.by, установка сборок и менеджер модов.",
+        "link": null
+    },
+    {
+        "id": "major update",
+        "date": "2026-01-01",
+        "title": "Глобальный вайп",
+        "text": "Новые стиль, функции и многое, многое другое",
+        "link": null
+    }
+]

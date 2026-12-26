@@ -3,12 +3,18 @@
     <head>
         <meta charset="UTF-8" />
         <link rel="stylesheet" href="/styles.css" />
+        <link rel="shortcut icon" href="/icons/icon.svg" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>EchoLauncher</title>
         <script type="module" src="/main.ts" defer></script>
     </head>
 
     <body>
+        <div id="splash" class="splash">
+            <div class="splash-logo">EchoLauncher</div>
+            <div class="splash-loader"></div>
+        </div>
+        <!-- * Header (decoration) -->
         <div data-tauri-drag-region class="titlebar">
             <div class="titlebar-left">
                 <div class="titlebar-logo">
@@ -17,138 +23,453 @@
                 <span class="titlebar-title">EchoLauncher</span>
             </div>
             <div class="titlebar-controls">
-                <button class="titlebar-btn" id="Rollup-btn" title="Свернуть окно">—</button>
-                <button class="titlebar-btn" id="Fullscreen-btn" title="Развернуть">□</button>
-                <button class="titlebar-btn close-btn" id="Close-btn" title="Закрыть окно">✕</button>
+                <button class="titlebar-btn" id="Rollup-btn" data-i18n-title="decorator.rollup-btn.title">—</button>
+                <button class="titlebar-btn" id="Fullscreen-btn" data-i18n-title="decorator.fullscreen-btn.title">□</button>
+                <button class="titlebar-btn close-btn" id="Close-btn" data-i18n-title="decorator.close-btn.title">✕</button>
             </div>
         </div>
+        <!-- * Main app -->
         <div class="container">
+            <!-- * Side panel for navigation -->
             <aside id="sidebar" class="sidebar">
-                <div class="sidebar-top">
+                <div class="sidebar-top" id="sidebar">
                     <button id="collapse-sidebar" class="collapse-btn" title="Свернуть панель">
                         <span class="text" data-i18n="sidebar.collapse"></span>
                         <img src="/assets/larrow.svg" alt="">
                     </button>
 
-                    <nav class="nav-menu">
-                        <a href="#" class="nav-item active">
+                    <nav class="nav-menu" id="nav-menu">
+                        <a href="#" class="nav-item active" id="nav-home" data-page="home">
                             <img src="/assets/home.svg" alt="" class="icon">
                             <span class="text" data-i18n="sidebar.home"></span>
                         </a>
                         
-                        <a href="#" class="nav-item">
+                        <a href="#" class="nav-item" id="nav-search" data-page="madpacks">
                             <img src="/assets/search.svg" alt="" class="icon">
                             <span class="text" data-i18n="sidebar.search-modpack"></span>
                         </a>
 
                         <div class="sep" style="width: 100%; height: 0px; border: 1px solid rgba(255, 255, 255, 0.05); justify-self: center;"></div>
-                        <a href="#" class="nav-item">
+                        <a href="#" class="nav-item" id="nav-create" data-page="create-assemblie">
                             <img src="/assets/create-new.svg" alt="" class="icon" width="20" height="20">
                             <span class="text" data-i18n="sidebar.create-new"></span>
                         </a>
-                        <div class="assem-list">
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/Fabric.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Test Assembly</div>
-                                    <div class="assem-meta">Fabric | 1.21.1</div>
-                                </div>
-                            </a>
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/NeoForge.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Test Assembly 2</div>
-                                    <div class="assem-meta">NeoForge | 26.2</div>
-                                </div>
-                            </a>
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/Forge.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Create: Astral</div>
-                                    <div class="assem-meta">Forge | 1.18.2</div>
-                                </div>
-                            </a>
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/Fabric.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Test Assembly</div>
-                                    <div class="assem-meta">Fabric | 1.21.1</div>
-                                </div>
-                            </a>
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/NeoForge.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Test Assembly 2</div>
-                                    <div class="assem-meta">NeoForge | 26.2</div>
-                                </div>
-                            </a>
-                            <a href="#" class="nav-item">
-                                <img src="/assets/loaders/Forge.png" alt="" class="assem-logo">
-                                <div class="assem-info">
-                                    <div class="assem-name">Create: Astral</div>
-                                    <div class="assem-meta">Forge | 1.18.2</div>
-                                </div>
-                            </a>
-                        </div>
+                        <div class="assem-list"></div>
                     </nav>
                 </div>
 
                 <div class="sidebar-bottom">
-                    <a href="#" class="nav-item">
+                    <a href="#" class="nav-item" id="nav-account" data-page="account">
                         <img class="icon" src="/assets/user.svg" alt="" width="24" height="24">
                         <span class="text" data-i18n="sidebar.profile"></span>
                     </a>
-                    <a href="#" class="nav-item">
+                    <a href="#" class="nav-item" id="nav-settings" data-page="settings">
                         <img class="icon" src="/assets/settings.svg" alt="" width="20" height="20">
                         <span class="text" data-i18n="sidebar.settings"></span>
                     </a>
                 </div>
             </aside>
-            <main class="index" id="main">
+            <!-- * Main (Home) page -->
+            <main class="index" id="home">
                 <!-- Верхняя часть -->
                 <div class="main-message">
                     <span class="welcome" data-i18n="home.welcome"></span>
                     <span class="welcome" id="weluser">He-STALIN</span>
                 </div>
 
-                <!-- Нижняя часть: Карусель и статистика -->
+                <!-- * Bottom part: News and statistic -->
                 <div class="bottom-section">
-                    <h2 class="section-title" data-i18n="home.my_assemblies">Мои сборки</h2>
-                    
-                    <div class="carousel-container">
-                        <div class="carousel-3d" id="assembly-list">
-                            <!-- Карточки сборок (JS будет их генерировать) -->
-                            <div class="assembly-card">
-                                <div class="card-bg"></div>
-                                <div class="card-info">
-                                    <span class="card-name">Test Assembly</span>
-                                    <span class="card-meta">Fabric | 1.21.1</span>
-                                </div>
-                            </div>
-                            
-                            <div class="assembly-card">
-                                <div class="card-bg"></div>
-                                <div class="card-info">
-                                    <span class="card-name">Test Assembly 2</span>
-                                    <span class="card-meta">NeoForge | 26.2</span>
-                                </div>
-                            </div>
-                            
-                            <div class="assembly-card">
-                                <div class="card-bg"></div>
-                                <div class="card-info">
-                                    <span class="card-name">Create: Astral</span>
-                                    <span class="card-meta">Forge | 1.18.2</span>
-                                </div>
+                    <section class="news-section">
+                        <div class="section-header">
+                            <h2 class="section-title" data-i18n="home.news_title"></h2>
+                            <div class="news-controls">
+                                <button class="news-arrow" id="news-prev" aria-label="prev">‹</button>
+                                <button class="news-arrow" id="news-next" aria-label="next">›</button>
                             </div>
                         </div>
-                    </div>
+                        <div class="news-carousel" id="news-carousel"></div>
+                        <div class="news-dots" id="news-dots"></div>
+                    </section>
 
                     <div class="main-footer">
                         <div class="playtime-info">
                             <span data-i18n="home.total_time">Общее время:</span>
                             <strong id="total-playtime">1д 12ч</strong>
                         </div>
+                    </div>
+                </div>
+            </main>
+            <!-- * Account page -->
+            <main class="index account-page hidden" id="account">
+                <div class="main-message">
+                    <span class="welcome" data-i18n="account.title"></span>
+                </div>
+
+                <div class="account-scroll">
+                    <div class="account-grid">
+                        <!-- * Profile -->
+                        <section class="profile-card" style="min-width: 240px;">
+                            <div class="profile-showcase">
+                                <div class="profile-avatar" id="profile-avatar">?</div>
+                                <div class="profile-name" id="profile-name">—</div>
+                                <div class="profile-badge" id="profile-badge" data-i18n="account.no_selected"></div>
+                            </div>
+                            <div class="profile-meta">
+                                <div class="profile-uuid">
+                                    <span data-i18n="account.uuid"></span>
+                                    <code id="profile-uuid">—</code>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- * Account list -->
+                        <section class="accounts-section">
+                            <div class="section-header">
+                                <h2 class="section-title" data-i18n="account.accounts_title"></h2>
+                                <button class="accent-btn" id="toggle-create-account" data-i18n="account.create_btn"></button>
+                            </div>
+
+                            <div class="accounts-grid" id="accounts-list"></div>
+                        </section>
+                    </div>
+
+                    <!-- * Create form -->
+                    <section class="create-account-section hidden" id="create-account-section">
+                        <div class="section-header">
+                            <h2 class="section-title" data-i18n="account.create_title"></h2>
+                            <button class="ghost-btn" id="close-create-account">✕</button>
+                        </div>
+
+                        <div class="create-methods">
+                            <button class="method-card active" data-method="offline">
+                                <div class="method-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </div>
+                                <div class="method-title" data-i18n="account.type_offline"></div>
+                                <div class="method-desc" data-i18n="account.method_offline_desc"></div>
+                            </button>
+
+                            <button class="method-card disabled" data-method="mojang" disabled>
+                                <div class="method-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                </div>
+                                <div class="method-title" data-i18n="account.type_mojang"></div>
+                                <div class="method-desc" data-i18n="account.soon"></div>
+                            </button>
+
+                            <button class="method-card disabled" data-method="elyby" disabled>
+                                <div class="method-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                    </svg>
+                                </div>
+                                <div class="method-title" data-i18n="account.type_elyby"></div>
+                                <div class="method-desc" data-i18n="account.soon"></div>
+                            </button>
+                        </div>
+
+                        <form class="create-form" id="offline-form">
+                            <input type="text" class="text-input" id="offline-username"
+                                maxlength="16" autocomplete="off"
+                                data-i18n-placeholder="account.username_placeholder">
+                            <button type="submit" class="accent-btn" data-i18n="account.submit_create"></button>
+                        </form>
+                        <p class="hint" data-i18n="account.offline_hint"></p>
+                    </section>
+                </div>
+            </main>
+            <!-- * Settings page -->
+            <main class="index settings-page hidden" id="settings">
+                <div class="main-message">
+                    <span class="welcome" data-i18n="settings.title"/>
+                </div>
+
+                <div class="settings-layout">
+                    <!-- * Navigation Panel -->
+                    <nav class="settings-nav" id="settings-nav">
+                        <button class="settings-tab active" data-settings="general">
+                            <img src="/assets/general.svg" alt="" width="18" height="18">
+                            <div data-i18n="settings.general" />
+                        </button>
+                        <button class="settings-tab" data-settings="appearance">
+                            <img src="/assets/appearance.svg" alt="" width="18" height="18">
+                            <div data-i18n="settings.appearance" />
+                        </button>
+                        <button class="settings-tab" data-settings="java">
+                            <img src="/assets/game-controller.svg" alt="" width="18" height="18">
+                            <div data-i18n="settings.java" />
+                        </button>
+                        <button class="settings-tab" data-settings="about">
+                            <img src="/assets/about.svg" alt="" width="18" height="18">
+                            <div data-i18n="settings.about" />
+                        </button>
+                    </nav>
+
+                    <div class="settings-panels" id="settings-panels">
+                        <!-- * General -->
+                        <h2 id="title-general" class="section-title" data-i18n="settings.general"></h2>
+                        <section class="settings-panel" id="settings-general">
+                            <!-- language -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.general.language"></div>
+                                    <div class="setting-desc" data-i18n="settings.general.language.desc"></div>
+                                </div>
+                                <select class="select-input" id="setting-lang">
+                                    <option value="en">English</option>
+                                    <option value="ru">Русский</option>
+                                </select>
+                            </div>
+
+                            <!-- dev mode -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.general.dev_mode"></div>
+                                    <div class="setting-desc" data-i18n="settings.general.dev_mode.desc"></div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="setting-dev-mode">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <!-- update versions -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.general.update_versions"></div>
+                                    <div class="setting-desc" data-i18n="settings.general.update_versions.desc"></div>
+                                </div>
+                                <button class="accent-btn" id="btn-update-versions" data-i18n="settings.general.update_btn"></button>
+                            </div>
+                        </section>
+
+                        <!-- * Appearance -->
+                        <h2 id="title-appearance" class="section-title" data-i18n="settings.appearance"></h2>
+                        <section class="settings-panel" id="settings-appearance">
+                            <!-- theme -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.appearance.theme"></div>
+                                    <div class="setting-desc" data-i18n="settings.appearance.theme.desc"></div>
+                                </div>
+                                <select class="select-input" id="setting-theme">
+                                    <option value="dark" data-i18n="settings.appearance.theme_dark"></option>
+                                    <option value="light" data-i18n="settings.appearance.theme_light"></option>
+                                </select>
+                            </div>
+
+                            <!-- accent -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.appearance.accent"></div>
+                                    <div class="setting-desc" data-i18n="settings.appearance.accent.desc"></div>
+                                </div>
+                                <select class="select-input" id="setting-accent">
+                                    <option value="purple" data-i18n="settings.appearance.accent_purple"></option>
+                                    <option value="orange" data-i18n="settings.appearance.accent_orange"></option>
+                                    <option value="lime" data-i18n="settings.appearance.accent_lime"></option>
+                                </select>
+                            </div>
+
+                            <!-- background -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.appearance.background"></div>
+                                    <div class="setting-desc" data-i18n="settings.appearance.background.desc"></div>
+                                </div>
+                                <div class="setting-control-group">
+                                    <select class="select-input" id="setting-bg-type">
+                                        <option value="img" data-i18n="settings.appearance.bg_img"></option>
+                                        <option value="panorama" data-i18n="settings.appearance.bg_panorama"></option>
+                                        <option value="dynamic" data-i18n="settings.appearance.bg_dynamic"></option>
+                                    </select>
+                                    <input type="text" class="text-input" id="setting-bg-value" data-i18n-placeholder="settings.appearance.bg_value_placeholder">
+                                </div>
+                            </div>
+                            
+                            <!-- custom css -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.appearance.custom_css"></div>
+                                    <div class="setting-desc" data-i18n="settings.appearance.custom_css.desc"></div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="setting-custom-css">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <textarea name="" id="" style="display: none;"></textarea>
+                            </div>
+                        </section>
+
+                        <!-- * Java -->
+                        <h2 id="title-java" class="section-title" data-i18n="settings.java"></h2>
+                        <section class="settings-panel" id="settings-java">
+                            <!-- RAM Selection -->
+                            <section class="mem-block">
+                                <div class="mem-header">
+                                    <h3 class="mem-title" data-i18n="settings.java.memory"></h3>
+                                </div>
+
+                                <!-- * RAM Selection Mode -->
+                                <div class="mem-mode-row">
+                                    <span class="mem-mode-label" data-i18n="settings.java.mem_mode"></span>
+
+                                    <div class="mem-mode-switch" id="mem-mode">
+                                        <button type="button" class="mem-mode-btn" data-mode="auto">
+                                            <img src="/assets/cpu.svg" alt="" width="14" height="14">
+                                            <span data-i18n="settings.java.mem_auto"></span>
+                                        </button>
+                                        <button type="button" class="mem-mode-btn active" data-mode="manual">
+                                            <img src="/assets/manual.svg" alt="" width="14" height="14">
+                                            <span data-i18n="settings.java.mem_manual"></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- * Free Memory Bar -->
+                                <div class="mem-overview">
+                                    <div class="mem-overview-labels">
+                                        <span class="mem-free">
+                                            <span class="mem-free-icon">▣</span>
+                                            <span data-i18n="settings.java.mem_free_system"></span>
+                                            <strong id="mem-free-text">—</strong>
+                                        </span>
+                                        <span class="mem-allocated" id="mem-allocated-text">—</span>
+                                    </div>
+
+                                    <div class="mem-bar" id="mem-bar">
+                                        <div class="mem-bar-fill" id="mem-bar-fill"></div>
+                                    </div>
+                                </div>
+
+                                <!-- * Sliders -->
+                                <div class="mem-sliders">
+                                    <div class="mem-slider-row">
+                                        <div class="mem-slider-label">
+                                            <span class="mem-arrow down">↓</span>
+                                            <span data-i18n="settings.java.mem_min"></span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            class="mem-range mem-range-min"
+                                            id="mem-min-range"
+                                            min="256"
+                                            max="32768"
+                                            step="256"
+                                            value="256"
+                                        >
+                                        <div class="mem-value-box">
+                                            <input
+                                                type="number"
+                                                class="mem-number"
+                                                id="mem-min-number"
+                                                min="256"
+                                                step="256"
+                                                value="256"
+                                            >
+                                            <span class="mem-unit">MB</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mem-slider-row">
+                                        <div class="mem-slider-label">
+                                            <span class="mem-arrow up">↑</span>
+                                            <span data-i18n="settings.java.mem_max"></span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            class="mem-range mem-range-max"
+                                            id="mem-max-range"
+                                            min="256"
+                                            max="32768"
+                                            step="256"
+                                            value="4096"
+                                        >
+                                        <div class="mem-value-box">
+                                            <input
+                                                type="number"
+                                                class="mem-number"
+                                                id="mem-max-number"
+                                                min="256"
+                                                step="256"
+                                                value="4096"
+                                            >
+                                            <span class="mem-unit">MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- * Presets -->
+                                <div class="mem-presets">
+                                    <span class="mem-presets-label" data-i18n="settings.java.mem_presets"></span>
+                                    <div class="mem-preset-list" id="mem-presets">
+                                        <button type="button" class="mem-preset" data-mb="2048">2 GB</button>
+                                        <button type="button" class="mem-preset" data-mb="4096">4 GB</button>
+                                        <button type="button" class="mem-preset active" data-mb="6144">6 GB</button>
+                                        <button type="button" class="mem-preset" data-mb="8192">8 GB</button>
+                                        <button type="button" class="mem-preset" data-mb="12288">12 GB</button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- JVM Args -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.java.vm_args"></div>
+                                    <div class="setting-desc" data-i18n="settings.java.vm_args.desc"></div>
+                                </div>
+                                <input type="text" class="text-input" id="setting-jvm-args" data-i18n-placeholder="settings.java.vm_args.placeholder">
+                            </div>
+
+                            <!-- Resolution -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.java.resolution"></div>
+                                    <div class="setting-desc" data-i18n="settings.java.resolution.desc"></div>
+                                </div>
+                                <div class="setting-control-group">
+                                    <input type="number" class="number-input small" id="setting-res-x" min="-1">
+                                    <span class="setting-x">×</span>
+                                    <input type="number" class="number-input small" id="setting-res-y" min="-1">
+                                </div>
+                            </div>
+
+                            <!-- Fullscreen mode -->
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <div class="setting-title" data-i18n="settings.java.fullscreen"></div>
+                                    <div class="setting-desc" data-i18n="settings.java.fullscreen.desc"></div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="setting-fullscreen">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- * About us -->
+                        <h2 id="title-about" class="section-title" data-i18n="settings.about"></h2>
+                        <section class="settings-panel" id="settings-about">
+                            <div class="about-block">
+                                <div class="about-version">
+                                    <span data-i18n="settings.about.version"></span>
+                                    <strong id="about-version">—</strong>
+                                </div>
+                                <div class="about-desc" data-i18n="settings.about.desc"></div>
+
+                                <div class="about-links">
+                                    <button class="ghost-btn" id="btn-open-github" data-i18n="settings.about.github"></button>
+                                    <button class="ghost-btn" id="btn-open-issues" data-i18n="settings.about.issues"></button>
+                                    <button class="ghost-btn" id="btn-open-license" data-i18n="settings.about.license"></button>
+                                </div>
+                            </div>
+                        </section>
                     </div>
                 </div>
             </main>

@@ -1,134 +1,66 @@
-import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { LocaleManager } from "./lang_manager";
+import { initAccountPage } from "./source/content/account_manager";
+import { loadNews } from "./source/content/news_content";
+import { Config, initConfig, initLangManager, syncConf } from "./source/configuration";
+import { apply_accent, initSettings } from "./source/content/settings_manager";
 
 
 async function init() {
     const appWindow = getCurrentWindow();
-    const config: AppConfig = await invoke("get_config");
-    const LM = new LocaleManager({
-        defaultLocale: config.ui.lang,
-        fallbackLocale: 'en',
-        path: '/i18n'
-    });
-    await LM.setLocale(config.ui.lang);
+    await initConfig();
+    await initLangManager();
 
-    if (config.ui.theme == "light") {
+    if (Config.ui.theme == "light") {
         document.body.classList.add("light");
     }
 
-    const BTNminimize = document.getElementById('Rollup-btn');
-    if (BTNminimize) {
-        BTNminimize.addEventListener('click', () => {
-            appWindow.minimize();
-        });
-    }
-    const BTNresize = document.getElementById('Fullscreen-btn');
-    if (BTNresize) {
-        BTNresize.addEventListener('click', () => {
-            appWindow.toggleMaximize();
-        });
-    }
-    const BTNclose = document.getElementById('Close-btn');
-    if (BTNclose) {
-        BTNclose.addEventListener('click', () => {
-            appWindow.close();
-        });
-    }
+    apply_accent(Config.ui.accent);
+
+    // ? Setup buttons on decorator
+    document.getElementById('Rollup-btn')?.addEventListener('click', () => { appWindow.minimize(); });
+    document.getElementById('Fullscreen-btn')?.addEventListener('click', () => { appWindow.toggleMaximize(); });
+    document.getElementById('Close-btn')?.addEventListener('click', () => { appWindow.close() });
 
     const collapseBTN = document.getElementById("collapse-sidebar");
     if (collapseBTN) {
-        if (config.ui.sidebar_min) {
+        if (Config.ui.sidebar_min) {
             document.getElementById("sidebar")?.classList.add("min");
         }
         collapseBTN.addEventListener('click', async () => {
-            if (config.ui.sidebar_min) {
-                config.ui.sidebar_min = false;
+            if (Config.ui.sidebar_min) {
+                Config.ui.sidebar_min = false;
                 document.getElementById("sidebar")?.classList.remove("min");
             } else {
-                config.ui.sidebar_min = true;
+                Config.ui.sidebar_min = true;
                 document.getElementById("sidebar")?.classList.add("min");
             }
-            await invoke("sync_config", {nConf: config});
+            await syncConf()
         });
     }
 
-    startCarouselAutoScroll();
-}
+    document.getElementById("sidebar")?.querySelectorAll(".nav-item[data-page]").forEach(elem => {
+        elem.addEventListener('click', () => {
+            const page_id: string = elem.getAttribute("data-page") ?? "";
+            const page = document.getElementById(page_id);
+            if (page) {
+                document.getElementById("sidebar")?.querySelectorAll(".nav-item").forEach(elem => elem.classList.remove("active"));
+                document.querySelectorAll("main").forEach(page => page.classList.add("hidden"));
 
-interface AppConfig {
-    version_check: number;
-    ui: {
-        theme: string;
-        lang: string;
-        sidebar_min: boolean;
-        background: {
-            type: string;
-            panoram: string | undefined;
-            path: string | undefined;
-        };
-    }
-    accounts: string[];
-    last_account: string;
-    gvm_settings: {
-        MaxRAM: number;
-        MinRAM: number;
-        JVMArgs: string;
-        Resolution: [number, number]; // Кортеж (как в Rust)
-        Fullscreen: boolean;
-    };
-}
-
-function startCarouselAutoScroll() {
-    const carousel = document.querySelector('.carousel-3d') as HTMLElement;
-    const cards = Array.from(document.querySelectorAll('.assembly-card')) as HTMLElement[];
-    
-    if (!carousel || cards.length === 0) return;
-
-    let currentIndex = 0;
-    const delay = 2000; // 4 секунды на одну карточку
-    let intervalId: number;
-
-    const scrollToCard = (index: number) => {
-        const targetCard = cards[index];
-        
-        // Вычисляем позицию для центрирования
-        const scrollPosition = targetCard.offsetLeft - (carousel.clientWidth / 2) + (targetCard.clientWidth / 2);
-        
-        carousel.scrollTo({
-            left: scrollPosition,
-            behavior: 'smooth'
+                elem.classList.add("active");
+                page.classList.remove("hidden");
+            } else {
+                console.error("not found");
+            }
         });
-    };
-
-    const startAutoScroll = () => {
-        intervalId = window.setInterval(() => {
-            // 1. Убираем active с текущей
-            cards[currentIndex].classList.remove('active');
-            
-            // 2. Переходим к следующей (или к первой, если дошли до конца)
-            currentIndex = (currentIndex + 1) % cards.length;
-            
-            // 3. Вешаем active на новую
-            cards[currentIndex].classList.add('active');
-            
-            // 4. Прокручиваем к ней
-            scrollToCard(currentIndex);
-        }, delay);
-    };
-
-    // pause if user set mouse cursor
-    carousel.addEventListener('mouseenter', () => {
-        clearInterval(intervalId);
     });
 
-    // resume
-    carousel.addEventListener('mouseleave', () => {
-        startAutoScroll();
-    });
+    await loadNews();
+    await initAccountPage();
+    initSettings();
 
-    // launch
-    startAutoScroll();
+    setTimeout(() => {
+        document.getElementById("splash")?.remove();
+    }, 500);
 }
 
 window.addEventListener("DOMContentLoaded", init);

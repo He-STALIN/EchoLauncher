@@ -60,6 +60,8 @@ pub struct GVM_Settings {
     pub MaxRAM: i64,
     /// min limit of RAM for Java VM (in MBytes)
     pub MinRAM: i64,
+    /// dev mode for mod developing
+    pub dev_mode: bool,
     /// custom arguments for launch
     pub JVMArgs: String,
     /// resolution of game window. Case (-1, -1) - without this argument (auto size)
@@ -74,6 +76,8 @@ pub struct UI_Style {
     pub theme: String,
     /// current language of launcher
     pub lang: String,
+    /// accent color
+    pub accent: String,
     /// minimized sidebar or not
     pub sidebar_min: bool,
     /// background for launcher
@@ -102,4 +106,29 @@ pub enum Account {
         refresh_token: String,
         expires_at: u64, // Unix timestamp, когда токен протухнет
     },
+}
+
+impl Account {
+    pub fn uuid(&self) -> &str {
+        match self {
+            Account::Offline { uuid, .. } => uuid,
+            Account::Mojang { uuid, .. } => uuid,
+            // Account::Elyby { uuid, .. } => uuid,
+        }
+    }
+
+    pub fn username(&self) -> &str {
+        match self {
+            Account::Offline { username, .. } => username,
+            Account::Mojang { username, .. } => username,
+            // Account::Elyby { username, .. } => username,
+        }
+    }
+}
+
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct AccountData {
+    pub accounts: Vec<Account>,
+    pub last_account: String
 }
